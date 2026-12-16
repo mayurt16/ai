@@ -1,0 +1,50 @@
+#A* Search
+import heapq
+# Initial and Goal States
+start = (1, 2, 3, 4, 0, 6, 7, 5, 8)
+goal = (1, 2, 3, 4, 5, 6, 7, 8, 0)
+# Initialize Priority Queue and Visited Set
+q = [(2, 0, start, [])]
+visited = set()
+# A* Search Algorithm
+while q:
+f, g, state, path = heapq.heappop(q)
+if state in visited:
+continue
+visited.add(state)
+if state == goal:
+break
+b = state.index(0)
+r, c = b // 3, b % 3
+# Generate Possible Movements
+for m, dr, dc in [("Up",-1,0), ("Down",1,0),("Left",0,-1), ("Right",0,1)]:
+x, y = r + dr, c + dc
+if 0 <= x < 3 and 0 <= y < 3:
+new = list(state)
+p = x * 3 + y
+new[b], new[p] = new[p], new[b]
+new = tuple(new)
+if new not in visited:
+# Calculate Heuristic Cost
+h = 0
+for i in range(9):
+if new[i] != 0:
+pos = goal.index(new[i])
+h += abs(i//3 - pos//3) + abs(i%3 - pos%3)
+# Add New State to Priority Queue
+heapq.heappush(q, (g+1+h, g+1, new, path+[(m,new)]))
+#main program
+print("8 Puzzle using A* Search")
+if state == goal:
+print("Solution Found!")
+print("Moves:", " -> ".join(m for m, s in path))
+print("Total Moves:", len(path))
+# Display Puzzle States
+for title, s in [("Initial State", start)] + [
+("After " + m, s) for m, s in path
+]:
+print("\n" + title)
+for i in range(0, 9, 3):
+print(*s[i:i+3])
+else:
+print("Solution Not Found!")
