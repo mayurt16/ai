@@ -1,0 +1,35 @@
+#Initial environment
+environment = {
+'A': 'Dirty',
+'B': 'Dirty'
+}
+# Initial position of vacuum cleaner
+location = 'A'
+# Simple Reflex Agent
+def vacuum_agent(location, status):
+if status == 'Dirty':
+return 'Suck'
+elif location == 'A':
+return 'Right'
+else:
+return 'Left'
+# Display initial environment
+print("Initial Environment:", environment)
+print("Initial Location:", location)
+# Agent execution
+while 'Dirty' in environment.values():
+status = environment[location]
+action = vacuum_agent(location, status)
+print("\nLocation:", location)
+print("Status:", status)
+print("Action:", action)
+if action == 'Suck':
+environment[location] = 'Clean'
+elif action == 'Right':
+location = 'B'
+elif action == 'Left':
+location = 'A'
+# Final environment
+print("\nFinal Environment:", environment)
+print("All rooms are clean!")
+print("Performance: Goal Achieved")
