@@ -1,0 +1,34 @@
+# Tower of Hanoi using DFS
+# Initial and Goal States
+start = ((3, 2, 1), (), ())
+goal = ((), (), (3, 2, 1))
+# DFS Function
+def dfs(state, visited):
+# Check Goal State
+if state == goal:
+return True
+visited.add(state)
+# Generate New States
+for i in range(3):
+for j in range(3):
+if i == j or not state[i]:
+continue
+disk = state[i][-1]
+if state[j] and state[j][-1] < disk:
+continue
+new_state = list(state)
+new_state[i] = state[i][:-1]
+new_state[j] = state[j] + (disk,)
+new_state = tuple(new_state)
+if new_state not in visited:
+print("Move disk", disk, "from",
+chr(65+i), "to", chr(65+j))
+if dfs(new_state, visited):
+return True
+return False
+#main program
+print("Initial State:", start)
+if dfs(start, set()):
+print("\nGoal State Reached:", goal)
+else:
+print("Solution not found")
