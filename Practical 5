@@ -1,0 +1,54 @@
+from collections import deque
+#Grid Representation: 0 = Free cell, 1 = Obstacle
+grid = [
+[0, 0, 1, 0],
+[0, 0, 1, 0],
+[1, 0, 0, 0],
+[0, 0, 0, 0]
+]
+# Initial and Goal Positions
+start = (0, 0)
+goal = (3, 3)
+# BFS Algorithm
+def bfs():
+queue = deque([[start]])
+visited = [start]
+# Explore Possible Movements
+while queue:
+path = queue.popleft()
+x, y = path[-1]
+if (x, y) == goal:
+return path
+for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+nx, ny = x + dx, y + dy
+if (0 <= nx < 4 and 0 <= ny < 4 and
+grid[nx][ny] == 0 and (nx, ny) not in visited):
+visited.append((nx, ny))
+queue.append(path + [(nx, ny)])
+return None
+# Main Program
+print("Robot Starting Position:", start)
+print("Robot Goal Position:", goal)
+path = bfs()
+# Display Shortest Path
+if path:
+print("\nShortest Path Found:")
+print(path)
+print("Total Steps:", len(path) - 1)
+# Display Grid Representation
+print("\nGrid Representation:")
+for i in range(4):
+for j in range(4):
+if (i, j) == start:
+print("S", end=" ")
+elif (i, j) == goal:
+print("G", end=" ")
+elif (i, j) in path:
+print("*", end=" ")
+elif grid[i][j] == 1:
+print("#", end=" ")
+else:
+print(".", end=" ")
+print()
+else:
+print("No Path Found!")
